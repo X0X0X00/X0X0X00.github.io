@@ -274,6 +274,38 @@
             <h3 class="subsection-title">Publications</h3>
 
             <div class="publication-item">
+                <div class="pub-title">Beyond the Reward Curve: Profiling and Predicting the Systems Cost of RL Post-Training</div>
+                <div class="pub-authors"><strong>Zhenhao Zhang</strong>, Shuang Feng, Xinyi Yang</div>
+                <div class="pub-venue">arXiv 2026</div><div class="pub-links"><a href="https://arxiv.org/abs/2612.19411" aria-label="Paper: Beyond the Reward Curve">[Paper]</a> <a href="https://github.com/X0X0X00/beyond-the-reward-curve" aria-label="Project: Beyond the Reward Curve">[Project]</a></div>
+                <div class="exp-meta">First Author · Columbia University (COMS E6998 Scaling LLMs course project) · Sep 2026 – Present</div>
+                <details class="pub-details">
+                    <summary>Contributions</summary>
+                    <ul class="exp-bullets">
+                        <li>Ran a controlled study of the systems cost of RL post-training: 243 Qwen3 runs at 0.6B, 1.7B, and 4B that cross PPO, GRPO, and DAPO with synchronous, tail-batching, and SortedRL-style on-policy rollout schedules on a single verl/vLLM stack, tracking attempted and accepted tokens, phase times, request idle, memory, and accuracy.</li>
+                        <li>Implemented on-policy ports of tail batching and SortedRL in verl with token-level accounting of attempted and accepted work, and ran the 4B model on two GPUs with FSDP2 and CPU offload.</li>
+                        <li>Showed that algorithm choice drives update cost (synchronous PPO takes 237 s per update vs. 168 s for GRPO at 0.6B, and 414 s vs. 266 s at 4B), that synchronous DAPO discards 58–62% of its generated response tokens, and that lower request idle does not mean faster training: Sorted cuts GRPO request idle from 51.2% to 30.7% yet is the slowest GRPO and PPO schedule at all three sizes.</li>
+                        <li>Built a phase-level cost model from model architecture and observed token work: 3.45% MAPE on held-out workload configurations at 0.6B; fitted on 0.6B and 1.7B and fixed before any 4B measurement, it forecasts 4B update cost with 12.0% MAPE overall and 2.2% at the default workload.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="publication-item">
+                <div class="pub-title">One Model, Two Verdicts: When GRPO Sharpens and When It Expands, Measured Against Exact Luck Baselines</div>
+                <div class="pub-authors"><strong>Zhenhao Zhang</strong>, Hancen Fan, Xinyi Yang</div>
+                <div class="pub-venue">arXiv 2026</div><div class="pub-links"><a href="https://arxiv.org/abs/2612.19439" aria-label="Paper: One Model, Two Verdicts">[Paper]</a></div>
+                <div class="exp-meta">First Author · Columbia University (COMS 4705 Natural Language Processing course project) · Nov 2026 – Present</div>
+                <details class="pub-details">
+                    <summary>Contributions</summary>
+                    <ul class="exp-bullets">
+                        <li>Tested whether RL with verifiable rewards expands what a model can solve or only sharpens it, in a setting where chance can be computed exactly: Countdown with one model (Qwen3-0.6B), one GRPO recipe, and two output formats.</li>
+                        <li>Computed exact target-blind chance curves for pass@k and paired every trained model against the identically decoded base with simultaneous bands over k at n = 2048 samples per problem, treating training seeds as replicates.</li>
+                        <li>Found two verdicts from one recipe: with answer-only outputs, GRPO collapses onto one answer per problem (pass@1 0.025 → 0.117, with the base certified ahead from k = 18 on); with a reasoning prompt, it lifts the whole curve (pass@1 0.166 → 0.422, pass@1024 0.743 → 0.862), certified ahead at every k up to 1024.</li>
+                        <li>Showed that a sampler that never reads the target overtakes both models from k = 512 at the default decoding, so a large-k gain counts as capability only when measured against such a chance curve.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="publication-item">
                 <div class="pub-title">CaptchaArena: A Large-Scale, Fine-Grained Dataset for Training Computer-Use Agents on Interactive CAPTCHAs</div>
                 <div class="pub-authors"><strong>Zhenhao Zhang</strong>*, Zhaoyu Fan, Haohan Ying, Jingwen Hu, Hancen Fan, Junhao Zhou, Zitian Chen, Linchao Zhu&dagger; &nbsp;(*Project lead, &dagger;Corresponding author)</div>
                 <div class="pub-venue">arXiv 2026 · Submitted to ICLR 2027</div><div class="pub-links"><a href="https://arxiv.org/abs/2609.31957" aria-label="Paper: CaptchaArena">[Paper]</a> <a href="https://github.com/X0X0X00/CaptchaArena" aria-label="Project: CaptchaArena">[Project]</a> <a href="https://huggingface.co/datasets/ZHEN-04/CaptchaArena" aria-label="Dataset: CaptchaArena on Hugging Face">[Dataset]</a></div>
